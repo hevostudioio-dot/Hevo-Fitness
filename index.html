@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=1280">
+<title>HEVO FITNESS</title>
+<meta name="description" content="HEVO FITNESS: موقع عربي لإدارة صالة جيم بدخول للأدمن والأعضاء: أعضاء واشتراكات وتجديد وتجميد، تسجيل حضور، مدفوعات ومتأخرات ومصروفات وتقرير شهري. Gym management system.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3fc;--card:#fff;--tx:#1d1530;--mu:#6e6585;--ln:#e6dff5;--ac:#6d28d9;--on:#fff;--ok:#1d7a46;--warn:#a96500;--bad:#b3362c}
+@media(prefers-color-scheme:dark){:root{--bg:#0f0a1a;--card:#1a1329;--tx:#f1ecfb;--mu:#a69cc0;--ln:#2f2547;--ac:#a78bfa;--on:#1b0b3a;--ok:#6fd39b;--warn:#f0b155;--bad:#ff8a7e}}
+:root[data-theme=light]{--bg:#f6f3fc;--card:#fff;--tx:#1d1530;--mu:#6e6585;--ln:#e6dff5;--ac:#6d28d9;--on:#fff;--ok:#1d7a46;--warn:#a96500;--bad:#b3362c}
+:root[data-theme=dark]{--bg:#0f0a1a;--card:#1a1329;--tx:#f1ecfb;--mu:#a69cc0;--ln:#2f2547;--ac:#a78bfa;--on:#1b0b3a;--ok:#6fd39b;--warn:#f0b155;--bad:#ff8a7e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 Cairo,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--ln);border-radius:10px;background:var(--card);padding:8px 12px}
+button{cursor:pointer;font-weight:600}button.p,nav button.on{background:var(--ac);color:var(--on);border-color:var(--ac)}button.d{color:var(--bad)}button:disabled{opacity:.45}
+input,select{width:100%}label{display:block;color:var(--mu);font-size:13px;margin:8px 0 2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;margin-top:8px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px}
+.card b{display:block;font-size:22px;font-weight:800}.card span,.mu{color:var(--mu);font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin-bottom:6px;flex-wrap:wrap}
+.row>div:first-of-type{min-width:0;flex:1 1 180px;overflow-wrap:anywhere}.acts{display:flex;gap:4px;flex-wrap:wrap}.acts button{padding:4px 10px;font-size:13px}
+.tag{font-size:12px;font-weight:600;border:1px solid currentColor;border-radius:99px;padding:0 8px;margin-inline-start:6px}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.bar{display:flex;gap:8px;margin:8px 0}.bar button{white-space:nowrap}
+dialog{border:1px solid var(--ln);border-radius:16px;background:var(--card);color:var(--tx);width:min(420px,94vw);padding:16px}dialog::backdrop{background:#0008}
+#note{display:none;background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:8px 12px;margin:8px 16px}
+.brand{direction:ltr;font-weight:800;letter-spacing:2px;font-size:24px;background:linear-gradient(90deg,#7c3aed,#c026d3,#7c3aed);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;margin:0;text-align:center}
+[hidden]{display:none!important}
+#app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+aside{background:linear-gradient(165deg,#3b0f7a,#6d28d9 60%,#8b3cf0);color:#fff;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:14px;overflow:auto}
+aside .brand{color:#fff;background:none;animation:none}
+aside .mu{color:#ddd0fb;text-align:center}
+nav{display:flex;flex-direction:column;gap:6px;flex:1}
+nav button,aside>button{background:transparent;border:0;color:#fff;text-align:start;transition:.25s}
+nav button:hover,aside>button:hover{background:#ffffff22;transform:translateX(-4px)}
+nav button.on{background:#fff;color:#4c1d95;box-shadow:0 6px 18px #0004}
+.content{padding:24px 32px 60px;max-width:1200px;width:100%;margin:0 auto;align-self:start}
+.card span.ok{color:var(--ok)}.card span.warn{color:var(--warn)}.card span.bad{color:var(--bad)}
+.content h2{margin-top:22px}h1{margin:0 0 4px}
+.enter>*{animation:up .5s both}.enter>*:nth-child(2){animation-delay:.07s}.enter>*:nth-child(3){animation-delay:.14s}.enter>*:nth-child(n+4){animation-delay:.2s}
+.enter .grid>*{animation:pop .5s both}.enter .grid>*:nth-child(2){animation-delay:.08s}.enter .grid>*:nth-child(3){animation-delay:.16s}.enter .grid>*:nth-child(n+4){animation-delay:.24s}
+.card,.row,button{transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #6d28d933;border-color:var(--ac)}
+.row:hover{border-color:var(--ac);box-shadow:0 6px 16px #6d28d922}
+button:active{transform:scale(.95)}
+dialog[open]{animation:pop .3s}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(120deg,#2a0a5e,#6d28d9,#9d4edd,#3b0f7a);background-size:300% 300%;animation:flow 12s ease infinite}
+#login form{background:var(--card);border-radius:22px;padding:34px;width:min(380px,100%);box-shadow:0 30px 70px #0007;animation:pop .6s both}
+#login .logo{font-size:46px;text-align:center;animation:bob 2s ease-in-out infinite}
+#login button{width:100%;margin-top:16px;padding:11px}
+.meter{height:12px;background:var(--ln);border-radius:99px;overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#c026d3);animation:grow 1.2s ease both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}@keyframes pop{from{opacity:0;transform:scale(.9)}}
+@keyframes shine{to{background-position:200%}}@keyframes flow{50%{background-position:100% 100%}}@keyframes bob{50%{transform:translateY(-8px) rotate(-8deg)}}@keyframes grow{from{width:0}}
+/* v2 */
+body{overflow-x:hidden}
+.fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fx i{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(70px);opacity:.28;background:#8b5cf6;top:-100px;left:5%;animation:drift 11s ease-in-out infinite alternate}
+.fx i:nth-child(2){background:#d946ef;top:55%;left:35%;animation-duration:14s;animation-delay:-5s}
+.fx i:nth-child(3){background:#6366f1;top:20%;left:65%;animation-duration:17s;animation-delay:-9s}
+.content{position:relative;z-index:1}
+.card{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px);position:relative;overflow:hidden;border-radius:20px;padding:18px}
+.card::after,button.p::after{content:'';position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);pointer-events:none}
+.card:hover::after{left:130%;transition:left .7s}
+button.p{position:relative;overflow:hidden;background:linear-gradient(90deg,#6d28d9,#a21caf,#6d28d9);background-size:200%;border:0;color:#fff;animation:shine 3s linear infinite}
+button.p::after{animation:sweep 2.8s ease-in-out infinite}
+.card b{font-size:28px}.grid{grid-template-columns:repeat(3,1fr);gap:14px}
+.card .ic{float:left;font-size:38px;color:inherit;display:inline-block;animation:bob 2.4s ease-in-out infinite}
+.row{border-radius:16px;padding:14px 16px;background:color-mix(in srgb,var(--card) 88%,transparent)}
+.row:hover{transform:translateX(-8px)}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(135deg,#7c3aed,#d946ef);flex:none}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:28px 32px;color:#fff;background:linear-gradient(120deg,#3b0f7a,#7c3aed,#c026d3,#4c1d95);background-size:300% 300%;animation:flow 8s ease infinite;margin-bottom:18px;box-shadow:0 20px 45px #6d28d955}
+.hero h2{margin:0;font-size:28px}.hero p{margin:4px 0 0;opacity:.9}
+.hero span{position:absolute;left:40px;top:20px;font-size:64px;line-height:92px;animation:lift 1.8s ease-in-out infinite}
+.ticker{margin-left:100px;direction:ltr;overflow:hidden;white-space:nowrap;margin-top:16px;font-weight:800;letter-spacing:4px;opacity:.55}
+.ticker div{display:inline-block;animation:tick 14s linear infinite}
+.chart{display:flex;gap:14px;align-items:flex-end;height:220px}
+.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;color:var(--mu);font-size:12px}
+.chart i{width:100%;max-width:48px;border-radius:10px 10px 4px 4px;background:linear-gradient(#d946ef,#6d28d9);transform-origin:bottom}
+.enter .chart i{animation:rise .9s cubic-bezier(.2,1.4,.4,1) both}
+.enter>*{animation:up .7s cubic-bezier(.2,1.3,.4,1) both}
+.enter .grid>*{animation:flip .7s cubic-bezier(.2,1.3,.4,1) both}
+.enter .row{animation:slide .6s both}
+nav button{animation:slide .5s both}nav button:nth-child(2){animation-delay:.07s}nav button:nth-child(3){animation-delay:.14s}nav button:nth-child(4){animation-delay:.21s}nav button:nth-child(5){animation-delay:.28s}nav button:nth-child(6){animation-delay:.35s}
+nav.still button{animation:none}
+@keyframes drift{to{transform:translate(180px,140px) scale(1.35)}}@keyframes sweep{60%,100%{left:140%}}
+@keyframes lift{50%{transform:translateY(-22px) scale(1.12)}}@keyframes tick{to{transform:translateX(-50%)}}
+@keyframes rise{from{transform:scaleY(0)}}@keyframes flip{from{opacity:0;transform:perspective(600px) rotateX(-70deg) translateY(30px)}}
+@keyframes slide{from{opacity:0;transform:translateX(70px)}}
+/* v3: drawer + liquid glass */
+#app{display:block}
+.content{max-width:1320px;margin:0 auto;padding:20px 36px 60px}
+.top{display:flex;align-items:center;gap:16px;margin-bottom:8px}.top .brand{margin-inline-start:auto}
+#burger{width:52px;height:48px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0;border-radius:16px;background:color-mix(in srgb,var(--card) 60%,transparent);backdrop-filter:blur(12px)}
+#burger i{width:24px;height:3px;border-radius:3px;background:var(--ac);transition:.3s}
+#burger:hover i:nth-child(1){width:16px}#burger:hover i:nth-child(3){width:20px}
+#scrim{position:fixed;inset:0;z-index:5;background:#14082e40;opacity:0;visibility:hidden;transition:.35s}
+aside{position:fixed;z-index:6;top:14px;bottom:14px;right:14px;height:auto;width:290px;color:var(--tx);border-radius:34px;padding:24px 16px;
+background:linear-gradient(150deg,#ffffff6b,#c4a6ff38 45%,#ffffff24);backdrop-filter:blur(22px) saturate(190%);-webkit-backdrop-filter:blur(22px) saturate(190%);
+border:1px solid #ffffff80;box-shadow:inset 1.5px 1.5px 1px #ffffffcc,inset -1px -1px 1px #ffffff66,inset 0 0 28px #ffffff40,0 24px 60px #2a0a5e55;
+transform:translateX(120%);visibility:hidden;transition:transform .55s cubic-bezier(.2,1.25,.35,1),visibility .55s}
+aside::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(240px circle at var(--mx,70%) var(--my,10%),#ffffff66,transparent 70%)}
+aside>*{position:relative}
+aside .brand{color:var(--ac)}aside .mu{color:var(--mu)}
+nav button,aside>button{color:var(--tx);border-radius:18px;border:1px solid transparent;padding:11px 16px}
+nav button:hover,aside>button:hover{background:#ffffff4d;border-color:#ffffff80}
+nav button.on{color:var(--ac);background:linear-gradient(160deg,#ffffffd9,#ffffff73);border-color:#fff;box-shadow:inset 0 1px 1px #fff,0 8px 20px #4c1d9533}
+#app.open aside{transform:none;visibility:visible}#app.open #scrim{opacity:1;visibility:visible}
+.cols{display:grid;grid-template-columns:3fr 2fr;gap:20px;align-items:start}.cols h2{margin-top:22px}
+.quick{display:flex;gap:10px;margin-top:16px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) aside{background:linear-gradient(150deg,#ffffff24,#7c3aed2e 45%,#ffffff0d);border-color:#ffffff33;box-shadow:inset 1px 1px 1px #ffffff59,inset 0 0 28px #ffffff14,0 24px 60px #0009}:root:not([data-theme=light]) nav button.on{color:#fff;background:#ffffff2e;border-color:#ffffff4d;box-shadow:none}}
+:root[data-theme=dark] aside{background:linear-gradient(150deg,#ffffff24,#7c3aed2e 45%,#ffffff0d);border-color:#ffffff33;box-shadow:inset 1px 1px 1px #ffffff59,0 24px 60px #0009}:root[data-theme=dark] nav button.on{color:#fff;background:#ffffff2e;border-color:#ffffff4d}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<div class="fx" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="login" hidden></div>
+<div id="app" hidden><aside><div><h1 class="brand">HEVO FITNESS</h1><div class="mu" id="today"></div></div><div class="mu" id="who"></div><nav id="nav"></nav><button id="out">⎋ تسجيل الخروج</button></aside>
+<div id="scrim"></div>
+<div class="content"><div class="top"><button id="burger" aria-label="القائمة" aria-expanded="false"><i></i><i></i><i></i></button><div class="brand">HEVO FITNESS</div></div><div id="note"></div><main id="main"></main></div></div>
+<dialog id="dlg"></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ===== حط بيانات مشروعك هنا =====
+const SUPABASE_URL='PUT_YOUR_PROJECT_URL';
+const SUPABASE_KEY='PUT_YOUR_PUBLISHABLE_KEY'; // المفتاح العام فقط، مش secret
+// =================================
+const EMAIL_DOMAIN='hevo.local';
+const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>iso(new Date()),add=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)},diff=(a,b)=>Math.round((new Date(a+'T12:00')-new Date(b+'T12:00'))/864e5);
+const money=n=>(+n||0).toLocaleString('en')+' ج.م',uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const num=s=>+String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))||0, latin=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const S={members:{},plans:{},att:{},pay:{},exp:{},admins:{}};
+let me=null,shown='',channel=null,poll=null;
+let sb=null,ready=false,tab='home',q='',filter='all',month=today().slice(0,7);
+const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+const merge=(a,b)=>{const o={...a};for(const k in b)o[k]=isObj(b[k])&&isObj(o[k])?merge(o[k],b[k]):b[k];return o};
+const note=t=>{const n=$('#note');n.textContent=t;n.style.display=t?'block':'none'};
+let chain=Promise.resolve(),timer=null;
+const later=()=>{clearTimeout(timer);timer=setTimeout(render,60)};
+function save(col,id,data){ // data=null deletes; otherwise deep-merge
+  if(!ready||me?.role!=='admin')return;
+  if(data===null)delete S[col][id];else S[col][id]=merge(S[col][id]||{},data);
+  chain=chain.then(async()=>{
+    const r=col==='admins'?await sb.from('admins').delete().eq('user_id',id)
+      :data===null?await sb.from('docs').delete().eq('col',col).eq('id',id)
+      :await sb.rpc('merge_doc',{p_col:col,p_id:id,p_data:data});
+    if(r.error)throw r.error;
+  }).catch(async e=>{note('⚠️ الحفظ فشل: '+e.message);await loadAll().catch(()=>{});render()});
+  render();
+}
+async function rows(table,order){let out=[];for(let i=0;;i+=1000){let q=sb.from(table).select('*');for(const c of order)q=q.order(c);const{data,error}=await q.range(i,i+999);if(error)throw error;out=out.concat(data);if(data.length<1000)return out}}
+const clearData=()=>{for(const k in S)S[k]={}};
+async function loadAll(){const[d,a]=await Promise.all([rows('docs',['col','id']),rows('admins',['user_id'])]);clearData();
+  for(const r of d)if(S[r.col])S[r.col][r.id]=r.data;for(const r of a)S.admins[r.user_id]={user:r.username}}
+function onDoc(p){const r=p.eventType==='DELETE'?p.old:p.new;if(!S[r.col])return;if(p.eventType==='DELETE')delete S[r.col][r.id];else S[r.col][r.id]=r.data;later()}
+function stop(){if(channel)sb.removeChannel(channel);channel=null;clearInterval(poll);clearData()}
+async function startAdmin(userId){
+  await loadAll();if(!S.admins[userId])throw new Error('الحساب ده مش أدمن.');
+  channel=sb.channel('hevo')
+    .on('postgres_changes',{event:'*',schema:'public',table:'docs'},onDoc)
+    .on('postgres_changes',{event:'*',schema:'public',table:'admins'},()=>loadAll().then(later))
+    .subscribe(st=>{if(st==='SUBSCRIBED')loadAll().then(()=>{note('');later()});else if(st==='CHANNEL_ERROR')note('المزامنة اللحظية وقفت، بنحاول تاني…')});
+  setMe({role:'admin',id:userId})}
+async function loadMember(u){const{data,error}=await sb.rpc('member_data',{p_username:u});if(error)throw error;if(!data)return null;
+  clearData();S.members[data.id]=data.member;S.att=data.att;S.pay=data.pay;S.plans=data.plans;return data.id}
+async function startMember(u){const id=await loadMember(u);if(!id)return false;
+  try{localStorage.setItem('hevo_member',u)}catch(e){}
+  poll=setInterval(()=>loadMember(u).then(x=>{if(x)later();else logout()}).catch(()=>{}),10000);
+  setMe({role:'member',id});return true}
+async function logout(){const admin=me?.role==='admin';stop();setMe(null);try{localStorage.removeItem('hevo_member')}catch(e){}if(admin)await sb.auth.signOut()}
+const items=(col,m)=>Object.entries(S[col][m]?.i||{}).filter(([,v])=>v).map(([id,v])=>({id,...v}));
+const members=()=>Object.entries(S.members).map(([id,m])=>({id,...m})).sort((a,b)=>b.code-a.code);
+function status(m){
+  if(m.frozen)return['frozen','مجمّد','warn'];
+  if(!m.end)return['expired','بدون اشتراك','bad'];
+  const d=diff(m.end,today());
+  if(d<0)return['expired','منتهي من '+-d+' يوم','bad'];
+  if(m.start>today())return['soon','يبدأ '+m.start,'warn'];
+  if(d<=7)return['soon',d?'باقي '+d+' يوم':'آخر يوم','warn'];
+  return['active','ساري · '+d+' يوم','ok'];
+}
+const tag=m=>{const s=status(m);return`<span class="tag ${s[2]}">${E(s[1])}</span>`};
+const card=(l,v,c='',ic='')=>`<div class="card">${ic?`<span class="ic">${ic}</span>`:''}<span>${l}</span><b class="${c}">${v}</b></div>`;
+const hero=(t,p)=>`<div class="hero"><span aria-hidden="true">🏋️</span><h2>${t}</h2><p>${p}</p><div class="ticker" aria-hidden="true"><div>${'HEVO FITNESS ⚡ NO PAIN NO GAIN ⚡ '.repeat(6)}</div></div></div>`;
+function week(){const d=[...Array(7)].map((_,i)=>add(today(),i-6)),n=d.map(x=>Object.values(S.att[x]?.c||{}).filter(v=>v).length),max=Math.max(1,...n);
+  return`<h2>الحضور آخر ٧ أيام</h2><div class="card chart">${d.map((x,i)=>`<div><span>${n[i]}</span><i style="height:${Math.max(3,n[i]/max*150)}px;animation-delay:${i*.09}s"></i>${new Date(x+'T12:00').toLocaleDateString('ar-EG',{weekday:'short'})}</div>`).join('')}</div>`}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function countUp(){if(still)return;document.querySelectorAll('#main .card b').forEach(el=>{const full=el.textContent,m=full.match(/^([\d,]+)/);if(!m)return;const n=+m[1].replace(/,/g,'');if(!n)return;const t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(n*(1-(1-k)**3)).toLocaleString('en')+full.slice(m[1].length);if(k<1&&el.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+const sum=a=>a.reduce((t,x)=>t+(+x.amount||0),0);
+function mrow(m,extra=''){return`<div class="row"><span class="av">${E([...m.name][0])}</span><div><strong>#${E(m.code)} ${E(m.name)}</strong>${tag(m)}<div class="mu">@${E(m.username||m.code)} · ${E(m.phone)} · ${E(m.plan||'—')}${m.end?' · حتى '+E(m.end):''}${m.due>0?` · <span class="bad">عليه ${money(m.due)}</span>`:''}</div></div><div class="acts">${extra}</div></div>`}
+const btn=(a,id,t,c='')=>`<button class="${c}" data-a="${a}" data-id="${E(id)}">${t}</button>`;
+const TABS={home:'🏠 الرئيسية',members:'👥 الأعضاء',attend:'✅ الحضور',money:'💰 الحسابات',settings:'📦 الباقات',admins:'🛡️ الأدمنز'};
+const MTABS={my:'💳 اشتراكي',myatt:'📅 حضوري',mypay:'💰 مدفوعاتي',myplans:'📦 الباقات'};
+const views={
+home(){const ms=members(),t=today(),m=t.slice(0,7),st=ms.map(x=>status(x)[0]);
+  const soon=ms.filter(x=>x.end&&!x.frozen&&diff(x.end,t)<=7&&diff(x.end,t)>=-14).sort((a,b)=>a.end.localeCompare(b.end));
+  return hero('أهلاً يا '+E(S.admins[me.id].user)+' 👋','ده ملخص الجيم النهارده')+`<div class="grid">${card('اشتراكات سارية',ms.filter(x=>x.end>=t&&!x.frozen).length,'ok','✅')}${card('هتخلص خلال ٧ أيام',ms.filter(x=>!x.frozen&&x.end>=t&&diff(x.end,t)<=7).length,'warn','⏳')}${card('منتهية',st.filter(s=>s==='expired').length,'bad','⛔')}${card('حضور النهارده',Object.values(S.att[t]?.c||{}).filter(v=>v).length,'','🔥')}${card('تحصيل الشهر',money(sum(items('pay',m))),'','💰')}${card('متأخرات على الأعضاء',money(ms.reduce((a,x)=>a+(x.due||0),0)),'bad','🧾')}</div>
+  <div class="quick">${btn('member','','+ عضو جديد','p')}${btn('income','','+ إيراد')}${btn('expense','','+ مصروف')}</div>
+  <div class="cols"><div>${week()}</div><div><h2>آخر المدفوعات</h2>${items('pay',m).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(r=>`<div class="row"><div>${E(r.label)}<div class="mu">${E(r.date)}</div></div><b class="ok">${money(r.amount)}</b></div>`).join('')||'<p class="mu">مفيش مدفوعات الشهر ده.</p>'}</div></div>
+  <h2>محتاجين تجديد</h2>${soon.map(x=>mrow(x,btn('renew',x.id,'تجديد','p'))).join('')||'<p class="mu">مفيش حد قرّب يخلص.</p>'}`},
+members(){return`<div class="bar"><input id="q" placeholder="ابحث بالاسم أو الموبايل أو الكود" value="${E(q)}">${btn('member','','+ عضو','p')}</div>
+  <select id="filter">${[['all','الكل'],['active','ساري'],['soon','قرّب يخلص'],['expired','منتهي'],['frozen','مجمّد'],['due','عليه فلوس']].map(([v,t])=>`<option value="${v}"${v===filter?' selected':''}>${t}</option>`).join('')}</select><div id="list" style="margin-top:8px">${list()}</div>`},
+attend(){const t=today(),c=Object.entries(S.att[t]?.c||{}).filter(([,v])=>v).sort((a,b)=>b[1].localeCompare(a[1]));
+  return`<form class="bar" id="checkin"><input id="code" placeholder="الكود أو الموبايل أو اسم المستخدم" autocomplete="off"><button class="p">تسجيل دخول</button></form><h2>حضور النهارده (${c.length})</h2>${c.map(([id,time])=>`<div class="row"><div><strong>${E(S.members[id]?.name||'عضو محذوف')}</strong> <span class="mu">${E(time)}</span></div><div class="acts">${btn('unattend',id,'إلغاء','d')}</div></div>`).join('')||'<p class="mu">لسه محدش سجّل.</p>'}`},
+money(){const p=items('pay',month).sort((a,b)=>b.date.localeCompare(a.date)),x=items('exp',month).sort((a,b)=>b.date.localeCompare(a.date)),net=sum(p)-sum(x);
+  return`<label>الشهر</label><input type="month" id="month" value="${month}"><div class="grid">${card('الإيرادات',money(sum(p)),'ok')}${card('المصروفات',money(sum(x)),'bad')}${card('الصافي',money(net),net<0?'bad':'ok')}</div>
+  <div class="bar">${btn('income','','+ إيراد')}${btn('expense','','+ مصروف')}${btn('csv','','تصدير Excel')}</div>
+  <h2>المدفوعات</h2>${p.map(r=>`<div class="row"><div>${E(r.label)}<div class="mu">${E(r.date)}</div></div><b class="ok">${money(r.amount)}</b><div class="acts">${btn('delpay',r.id,'حذف','d')}</div></div>`).join('')||'<p class="mu">مفيش مدفوعات.</p>'}
+  <h2>المصروفات</h2>${x.map(r=>`<div class="row"><div>${E(r.label)}<div class="mu">${E(r.date)}</div></div><b class="bad">${money(r.amount)}</b><div class="acts">${btn('delexp',r.id,'حذف','d')}</div></div>`).join('')||'<p class="mu">مفيش مصروفات.</p>'}`},
+admins(){return`<div class="bar">${btn('admin','','+ أدمن','p')}</div>${Object.entries(S.admins).map(([id,a])=>`<div class="row"><div><strong>${E(a.user)}</strong>${id===me.id?'<span class="tag ok">أنت</span>':''}</div><div class="acts">${id===me.id?btn('mypass','','تغيير الباسورد'):btn('deladmin',id,'حذف','d')}</div></div>`).join('')}`},
+my(){const m=S.members[me.id],left=m.end?Math.max(0,diff(m.end,m.frozen||today())):0,total=m.end&&m.start?diff(m.end,m.start)+1:0,pc=total?Math.min(100,Math.round(left/total*100)):0;
+  return hero('أهلاً يا '+E(m.name)+' 💪','كل تمرينة بتقرّبك من هدفك')+`<div class="card">${tag(m)}<div class="meter"><i style="width:${pc}%"></i></div><span>${left} يوم متبقي${m.end?' · ينتهي '+E(m.end):''}</span></div><div class="grid">${card('الباقة',E(m.plan||'—'))}${card('كود العضوية','#'+E(m.code))}${card('متأخرات',money(m.due),m.due>0?'bad':'ok')}</div>`},
+myatt(){const d=Object.values(S.att).filter(a=>a.c?.[me.id]).sort((a,b)=>b.d.localeCompare(a.d));
+  return`<div class="grid">${card('أيام حضور الشهر ده',d.filter(a=>a.d.startsWith(today().slice(0,7))).length,'ok')}</div><h2>سجل الحضور</h2>${d.map(a=>`<div class="row"><div>${E(a.d)}</div><span class="mu">${E(a.c[me.id])}</span></div>`).join('')||'<p class="mu">لسه مفيش حضور.</p>'}`},
+mypay(){const p=Object.keys(S.pay).flatMap(k=>items('pay',k)).filter(r=>r.member===me.id).sort((a,b)=>b.date.localeCompare(a.date));
+  return p.map(r=>`<div class="row"><div>${E(r.label)}<div class="mu">${E(r.date)}</div></div><b class="ok">${money(r.amount)}</b></div>`).join('')||'<p class="mu">مفيش مدفوعات.</p>'},
+myplans(){return`<div class="grid">${Object.values(S.plans).sort((a,b)=>a.days-b.days).map(p=>card(E(p.name)+' · '+E(p.days)+' يوم',money(p.price))).join('')||'<p class="mu">مفيش باقات لسه.</p>'}</div>`},
+settings(){const p=Object.entries(S.plans).sort((a,b)=>a[1].days-b[1].days);
+  return`<div class="bar">${btn('plan','','+ باقة','p')}${p.length?'':btn('defaults','','أضف باقات جاهزة (أسعار مثال)')}</div>${p.map(([id,x])=>`<div class="row"><div><strong>${E(x.name)}</strong><div class="mu">${E(x.days)} يوم · ${money(x.price)}</div></div><div class="acts">${btn('plan',id,'تعديل')}${btn('delplan',id,'حذف','d')}</div></div>`).join('')||'<p class="mu">ابدأ بإضافة الباقات.</p>'}
+  <h2>نسخة احتياطية</h2>${btn('backup','','تحميل كل البيانات')}`}
+};
+function list(){const s=latin(q.trim().toLowerCase());
+  const r=members().filter(m=>(!s||m.name.toLowerCase().includes(s)||m.phone.includes(s)||String(m.code)===s)&&(filter==='all'||(filter==='due'?m.due>0:status(m)[0]===filter)));
+  return r.map(m=>mrow(m,btn('renew',m.id,'تجديد','p')+(m.due>0?btn('paydue',m.id,'سداد'):'')+(m.end>=today()||m.frozen?btn('freeze',m.id,m.frozen?'فك التجميد':'تجميد'):'')+btn('member',m.id,'تعديل')+btn('delmember',m.id,'حذف','d'))).join('')||'<p class="mu">مفيش نتايج.</p>'}
+const norm=v=>latin(v).trim().toLowerCase();
+const findUser=u=>{const a=Object.entries(S.admins).find(([,x])=>x.user===u);if(a)return{role:'admin',id:a[0]};const m=members().find(x=>x.username===u||(!x.username&&String(x.code)===u));return m?{role:'member',id:m.id}:null};
+const taken=(u,id)=>Object.entries(S.admins).some(([k,a])=>k!==id&&a.user===u)||members().some(m=>m.id!==id&&(m.username===u||String(m.code)===u));
+function setMe(v){me=v;shown='';
+  if(v)tab=v.role==='admin'?'home':'my';if($('#dlg').open)$('#dlg').close();render()}
+let loginMode='';
+function loginScreen(){
+  const mode=!ready?'load':'login';if(mode===loginMode)return;loginMode=mode;
+  $('#login').innerHTML=`<form id="lf"><div class="logo">🏋️</div><h1 class="brand">HEVO FITNESS</h1>${mode==='load'?'<p class="mu" id="lerr">جاري التحميل…</p>':`<p class="mu" style="text-align:center">سجّل دخولك</p><label>اسم المستخدم</label><input id="lu" autocomplete="username" required><label>الباسورد (للأدمن بس)</label><input id="lp" type="password" autocomplete="current-password"><p class="bad" id="lerr"></p><button class="p">دخول</button>`}</form>`}
+function render(){
+  if(me&&ready&&!(me.role==='admin'?S.admins:S.members)[me.id]){logout();return}
+  const inside=ready&&!!me;
+  $('#app').hidden=!inside;$('#login').hidden=inside;
+  if(!inside){loginScreen();return}
+  loginMode='';
+  const T=me.role==='admin'?TABS:MTABS;if(!T[tab])tab=Object.keys(T)[0];
+  $('#who').textContent=me.role==='admin'?'أدمن: '+S.admins[me.id].user:S.members[me.id].name;
+  $('#nav').innerHTML=Object.entries(T).map(([k,v])=>`<button data-tab="${k}" class="${k===tab?'on':''}">${v}</button>`).join('');
+  const a=document.activeElement,id=a&&$('#main').contains(a)?a.id:'',val=id?a.value:'';
+  const fresh=shown!==tab;shown=tab;
+  const el=$('#main');el.classList.remove('enter');
+  el.innerHTML=(tab==='my'?'':`<h1>${T[tab]}</h1>`)+views[tab]();
+  if(fresh){void el.offsetWidth;el.classList.add('enter');countUp()}
+  if(id&&$('#'+id)){const e=$('#'+id);if(id==='code')e.value=val;e.focus()}
+}
+const F=(n,l,v='',type='text',ex='')=>`<label>${l}</label><input name="${n}" type="${type}" value="${E(v)}" ${ex}>`;
+const money_=(n,l,v)=>F(n,l,v,'text','inputmode="decimal" required');
+function dialog(title,body,ok,onOk){const d=$('#dlg');
+  d.innerHTML=`<form><h2 style="margin-top:0">${title}</h2>${body}<div class="bar"><button class="p">${ok}</button><button type="button" id="x">إلغاء</button></div></form>`;
+  d.querySelector('#x').onclick=()=>d.close();
+  d.querySelector('form').onsubmit=e=>{e.preventDefault();Promise.resolve(onOk(Object.fromEntries(new FormData(e.target)))).then(r=>{if(r!==false)d.close()})};
+  d.showModal()}
+function dlgErr(t){let p=$('#dlg .err');if(!p){p=document.createElement('p');p.className='bad err';$('#dlg form').prepend(p)}p.textContent=t}
+const confirmDo=(text,fn)=>dialog('تأكيد',`<p>${E(text)}</p>`,'تأكيد',fn);
+function pay(amount,label,memberId){if(amount>0)save('pay',today().slice(0,7),{m:today().slice(0,7),i:{[uid()]:{amount,label,date:today(),member:memberId||''}}})}
+function renew(id){const m=S.members[id],ps=Object.entries(S.plans);
+  if(!ps.length){tab='settings';render();note('ضيف باقة الأول.');return}
+  dialog('تجديد: '+E(m.name),`<label>الباقة</label><select name="plan" id="pl">${ps.map(([k,p])=>`<option value="${E(k)}">${E(p.name)} - ${money(p.price)}</option>`).join('')}</select>${F('start','يبدأ من',m.end>=today()?add(m.end,1):today(),'date','required')}${money_('price','سعر الاشتراك (بعد أي خصم)',ps[0][1].price)}${money_('paid','المدفوع دلوقتي',ps[0][1].price)}`,'تجديد',v=>{
+    const p=S.plans[v.plan],price=num(v.price),paid=num(v.paid);
+    if(paid>price||paid<0)return dlgErr('المدفوع مينفعش يزيد عن السعر.'),false;
+    note('');
+    // a renewal that follows a running subscription keeps the old start date
+    const running=m.end>=today()&&v.start<=add(m.end,1);
+    save('members',id,{plan:p.name,start:running?m.start:v.start,end:add(v.start,p.days-1),frozen:'',due:(m.due||0)+price-paid});
+    pay(paid,'اشتراك '+p.name+' - '+m.name,id)});
+  $('#pl').onchange=e=>{const f=e.target.form;f.price.value=f.paid.value=S.plans[e.target.value].price}}
+function csv(rows){return'\ufeff'+rows.map(r=>r.map(c=>{let s=String(c??'');if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'}).join(',')).join('\r\n')}
+function download(filename,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click()}
+const actions={
+member(id){const m=S.members[id]||{};dialog(id?'تعديل عضو':'عضو جديد',F('name','الاسم',m.name,'text','required')+F('username','اسم المستخدم (للدخول)',m.username,'text','required')+F('phone','الموبايل',m.phone,'tel','required')+F('notes','ملاحظات (إصابات، هدف...)',m.notes),'حفظ',v=>{
+  const phone=latin(v.phone).trim();
+  if(members().some(x=>x.id!==id&&x.phone===phone))return dlgErr('الرقم ده متسجل لعضو تاني.'),false;
+  const u=norm(v.username);if(!u||taken(u,id))return note('اسم المستخدم ده مستخدم قبل كده.'),dlgErr('اسم المستخدم مستخدم قبل كده.'),false;
+  note('');const nid=id||uid();
+  save('members',nid,{username:u,name:v.name.trim(),phone,notes:v.notes,...(id?{}:{code:Math.max(100,...members().map(x=>x.code))+1,joined:today(),due:0})});
+  if(!id&&Object.keys(S.plans).length)setTimeout(()=>renew(nid))})},
+renew,
+admin(){dialog('أدمن جديد',F('user','اسم المستخدم (إنجليزي)','','text','required pattern="[A-Za-z0-9._\\-]+"')+F('pw','الباسورد (٦ حروف على الأقل)','','password','required minlength="6"'),'حفظ',async v=>{
+  const u=norm(v.user);if(taken(u))return dlgErr('اسم المستخدم مستخدم قبل كده.'),false;
+  // عميل منفصل عشان جلسة الأدمن الحالي متتغيرش
+  const tmp=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false,storageKey:'hevo-tmp'}});
+  const{data,error}=await tmp.auth.signUp({email:u+'@'+EMAIL_DOMAIN,password:v.pw});
+  if(error||!data.user)return dlgErr('فشل: '+(error?.message||'')+' (شوف README: إضافة أدمن من Supabase)'),false;
+  const r=await sb.from('admins').insert({user_id:data.user.id,username:u});if(r.error)return dlgErr(r.error.message),false;
+  await loadAll();render()})},
+mypass(){dialog('تغيير الباسورد',F('pw','الباسورد الجديد','','password','required minlength="6"'),'حفظ',async v=>{const{error}=await sb.auth.updateUser({password:v.pw});if(error)return dlgErr(error.message),false})},
+deladmin(id){confirmDo('حذف الأدمن '+S.admins[id].user+'؟',()=>save('admins',id,null))},
+paydue(id){const m=S.members[id];dialog('سداد متأخرات',money_('a','المبلغ',m.due),'سداد',v=>{const a=num(v.a);if(a<=0||a>m.due)return false;save('members',id,{due:m.due-a});pay(a,'سداد متأخرات - '+m.name,id)})},
+freeze(id){const m=S.members[id];
+  if(m.frozen)confirmDo('فك تجميد '+m.name+'؟',()=>save('members',id,{frozen:'',end:add(m.end,diff(today(),m.frozen))}));
+  else confirmDo('تجميد اشتراك '+m.name+'؟ الأيام هترجعله لما تفك التجميد.',()=>save('members',id,{frozen:today()}))},
+delmember(id){confirmDo('حذف '+S.members[id].name+' نهائي؟',()=>save('members',id,null))},
+unattend(id){save('att',today(),{c:{[id]:''}})},
+income(){entry('pay','إيراد (مكملات، مشروبات، حصة...)')},
+expense(){entry('exp','مصروف (إيجار، كهربا، مرتبات...)')},
+delpay(id){confirmDo('حذف العملية؟ لو دي اشتراك، عدّل العضو بنفسك.',()=>save('pay',month,{i:{[id]:null}}))},
+delexp(id){confirmDo('حذف المصروف؟',()=>save('exp',month,{i:{[id]:null}}))},
+plan(id){const p=S.plans[id]||{};dialog('الباقة',F('name','اسم الباقة',p.name,'text','required')+money_('days','المدة بالأيام',p.days||30)+money_('price','السعر',p.price||''),'حفظ',v=>{
+  if(num(v.days)<1)return false;save('plans',id||uid(),{name:v.name.trim(),days:num(v.days),price:num(v.price)})})},
+delplan(id){confirmDo('حذف الباقة؟',()=>save('plans',id,null))},
+defaults(){[['شهر',30,400],['٣ شهور',90,1050],['٦ شهور',180,1900],['سنة',365,3400]].forEach(([name,days,price])=>save('plans','d'+days,{name,days,price}))},
+csv(){download('gym-'+month+'.csv',csv([['النوع','التاريخ','البيان','المبلغ'],...items('pay',month).map(r=>['إيراد',r.date,r.label,r.amount]),...items('exp',month).map(r=>['مصروف',r.date,r.label,r.amount])]))},
+backup(){const{admins,...d}=S;download('hevo-backup-'+today()+'.json',JSON.stringify(d,null,1))}
+};
+function entry(col,title){dialog(title,F('label','البيان','','text','required')+money_('a','المبلغ',''),'حفظ',v=>{const a=num(v.a);if(a<=0)return false;const m=today().slice(0,7);month=m;save(col,m,{m,i:{[uid()]:{amount:a,label:v.label,date:today()}}})})}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]'),a=e.target.closest('[data-a]');
+  if(t){tab=t.dataset.tab;render()}else if(a&&ready&&me?.role==='admin')actions[a.dataset.a](a.dataset.id)});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;$('#list').innerHTML=list()}});
+document.addEventListener('change',e=>{if(e.target.id==='filter'){filter=e.target.value;$('#list').innerHTML=list()}if(e.target.id==='month'&&e.target.value){month=e.target.value;render()}});
+document.addEventListener('submit',e=>{if(e.target.id!=='checkin')return;e.preventDefault();
+  const v=latin($('#code').value).trim();if(!v)return;
+  const m=members().find(x=>String(x.code)===v||x.phone===v||x.username===v.toLowerCase());
+  if(!m)return dialog('مش موجود','<p>مفيش عضو بالكود أو الرقم ده.</p>','تمام',()=>{});
+  $('#code').value='';
+  const go=()=>{const t=today();if(!S.att[t]?.c?.[m.id])save('att',t,{d:t,c:{[m.id]:new Date().toTimeString().slice(0,5)}})};
+  const s=status(m)[0],blocked=s==='expired'||s==='frozen'||m.start>today();
+  dialog(E(m.name),`<p>${tag(m)}</p>${m.due>0?`<p class="bad">عليه ${money(m.due)}</p>`:''}${blocked?'<p class="bad">الاشتراك مش ساري. تسمح بالدخول؟</p>':''}`,blocked?'دخول استثنائي':'تأكيد الدخول',go)});
+document.addEventListener('submit',async e=>{if(e.target.id!=='lf')return;e.preventDefault();if(!ready)return;
+  const u=norm($('#lu').value),pw=$('#lp').value,err=t=>{const el=$('#lerr');if(el)el.textContent=t},b=e.target.querySelector('button');b.disabled=true;err('');
+  try{
+    if(pw){const{data,error}=await sb.auth.signInWithPassword({email:u+'@'+EMAIL_DOMAIN,password:pw});
+      if(error)err('اسم المستخدم أو الباسورد غلط.');else await startAdmin(data.user.id).catch(async x=>{stop();await sb.auth.signOut();err(x.message)})}
+    else if(!await startMember(u))err('اسم المستخدم مش موجود. لو أدمن اكتب الباسورد.');
+  }catch(x){err('مفيش اتصال: '+x.message)}
+  b.disabled=false});
+const menu=o=>{$('#app').classList.toggle('open',o);$('#burger').setAttribute('aria-expanded',o);$('#nav').classList.toggle('still',!o)};
+$('#burger').onclick=()=>menu(true);$('#scrim').onclick=()=>menu(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+$('#nav').addEventListener('click',()=>menu(false));
+document.querySelector('aside').addEventListener('pointermove',e=>{const a=e.currentTarget,r=a.getBoundingClientRect();a.style.setProperty('--mx',e.clientX-r.left+'px');a.style.setProperty('--my',e.clientY-r.top+'px')});
+$('#out').onclick=()=>{menu(false);logout()};
+$('#today').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+(async()=>{
+  render();
+  if(!SUPABASE_URL.startsWith('http')){$('#lerr').textContent='لسه محطتش بيانات Supabase في index.html';return}
+  if(!window.supabase){$('#lerr').textContent='مكتبة Supabase متحملتش، راجع النت.';return}
+  sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  try{
+    const{data}=await sb.auth.getSession();ready=true;
+    let u=null;try{u=localStorage.getItem('hevo_member')}catch(e){}
+    if(data.session)await startAdmin(data.session.user.id);else if(u)await startMember(u);
+  }catch(x){stop();await sb.auth.signOut().catch(()=>{})}
+  ready=true;render();
+})();
+</script></body></html>
